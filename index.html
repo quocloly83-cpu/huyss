@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>HUY FF SENSI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(135deg,#020617,#020617,#0f172a);
+    color:white;
+}
+.center{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+}
+.box{
+    background:#020617;
+    padding:25px;
+    border-radius:16px;
+    width:90%;
+    max-width:420px;
+    box-shadow:0 0 25px #22c55e55;
+    animation:fade 0.8s;
+}
+@keyframes fade{
+    from{opacity:0;transform:scale(0.95)}
+    to{opacity:1;transform:scale(1)}
+}
+input,select,button{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border-radius:10px;
+    border:none;
+    font-size:15px;
+}
+input,select{background:#020617;color:white;border:1px solid #22c55e55}
+button{
+    background:#22c55e;
+    font-weight:bold;
+    cursor:pointer;
+}
+button:hover{opacity:0.9}
+.hidden{display:none}
+.result{
+    margin-top:15px;
+    background:#020617;
+    padding:15px;
+    border-radius:12px;
+    border:1px solid #22c55e55;
+}
+.small{
+    font-size:13px;
+    color:#cbd5e1;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="center" id="login">
+    <div class="box">
+        <h3 align="center">🔐 HUY FF SENSI</h3>
+        <input type="password" id="pass" placeholder="Nhập mật khẩu">
+        <button onclick="check()">Đăng nhập</button>
+    </div>
+</div>
+
+<!-- APP -->
+<div class="center hidden" id="app">
+    <div class="box">
+        <h3 align="center">🎯 CHỌN THIẾT BỊ</h3>
+
+        <select id="device">
+            <option value="">-- Chọn iPhone --</option>
+            <option>iPhone 6</option><option>iPhone 6 Plus</option>
+            <option>iPhone 6s</option><option>iPhone 6s Plus</option>
+            <option>iPhone 7</option><option>iPhone 7 Plus</option>
+            <option>iPhone 8</option><option>iPhone 8 Plus</option>
+            <option>iPhone X</option><option>iPhone XR</option>
+            <option>iPhone XS</option><option>iPhone XS Max</option>
+            <option>iPhone 11</option><option>iPhone 11 Pro</option>
+            <option>iPhone 11 Pro Max</option>
+            <option>iPhone 12</option><option>iPhone 12 Pro</option>
+            <option>iPhone 12 Pro Max</option>
+            <option>iPhone 13</option><option>iPhone 13 Pro</option>
+            <option>iPhone 13 Pro Max</option>
+            <option>iPhone 14</option><option>iPhone 14 Pro</option>
+            <option>iPhone 14 Pro Max</option>
+            <option>iPhone 15</option><option>iPhone 15 Pro</option>
+            <option>iPhone 15 Pro Max</option>
+            <option>iPhone 16</option><option>iPhone 16 Pro</option>
+            <option>iPhone 16 Pro Max</option>
+            <option>iPhone 17</option><option>iPhone 17 Pro</option>
+            <option>iPhone 17 Pro Max</option>
+        </select>
+
+        <button onclick="gen()">🔥 LẤY ĐỘ NHẠY</button>
+
+        <div id="out" class="result hidden"></div>
+    </div>
+</div>
+
+<script>
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+
+function check(){
+    if(document.getElementById("pass").value==="huyfanta88"){
+        login.classList.add("hidden");
+        app.classList.remove("hidden");
+    }else alert("Sai mật khẩu");
+}
+
+function gen(){
+    let d=document.getElementById("device").value;
+    if(!d){alert("Chưa chọn máy");return}
+
+    let old=[
+        "iPhone 6","iPhone 6 Plus","iPhone 6s","iPhone 6s Plus",
+        "iPhone 7","iPhone 7 Plus","iPhone 8","iPhone 8 Plus",
+        "iPhone X","iPhone XR","iPhone XS","iPhone XS Max"
+    ];
+
+    let look,red,x2,x4,info;
+
+    if(old.includes(d)){
+        look=rand(165,195);
+        red=rand(120,170);
+        x2=rand(150,180);
+        x4=rand(140,180);
+        info="📉 Đồ họa thấp – FPS cao";
+    }else{
+        look=rand(135,180);
+        red=rand(100,135);
+        x2=rand(140,165);
+        x4=rand(135,180);
+        info="📊 Đồ họa thường / cao – FPS cao (có thể hạ thấp để tâm mượt)";
+    }
+
+    out.innerHTML=`
+    <b>📱 ${d}</b><br><br>
+    👀 Nhìn xung quanh: <b>${look}</b><br>
+    🔴 Red Dot: <b>${red}</b><br>
+    🔭 2x Scope: <b>${x2}</b><br>
+    🎯 4x Scope: <b>${x4}</b><br><br>
+    <i>${info}</i><br><br>
+    <div class="small">
+    ⚠ Độ nhạy ở mức tham khảo<br>
+    💥 Múc files – kéo tâm xịn ib Huy<br>
+    📱 Zalo: <b>0818249250</b>
+    </div>
+    `;
+    out.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
